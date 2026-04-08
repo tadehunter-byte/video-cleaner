@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Video Cleaner</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Video Cleaner</h1>
+
+        <div id="upload-section">
+            <label class="upload-btn" for="file-input">Загрузить видео (MP4/MOV, до 5 мин)</label>
+            <input type="file" id="file-input" accept=".mp4,.mov" hidden>
+            <div id="upload-progress" class="hidden">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <span id="progress-text"></span>
+            </div>
+        </div>
+
+        <div id="player-section" class="hidden">
+            <video id="video-player" controls playsinline></video>
+        </div>
+
+        <div id="controls" class="hidden">
+            <button id="btn-transcribe">Транскрибировать</button>
+            <button id="btn-analyze" class="hidden">Анализировать</button>
+            <button id="btn-add-cuts" class="hidden">Добавить склейку</button>
+            <button id="btn-preview" class="hidden">Превью</button>
+            <button id="btn-export" class="hidden">Экспорт</button>
+        </div>
+
+        <div id="transcribe-progress" class="hidden">
+            <div class="tp-bar"><div class="tp-fill" id="tp-fill"></div></div>
+            <span class="tp-text" id="tp-text"></span>
+        </div>
+
+        <div id="status" class="hidden"></div>
+
+        <div id="dirty-banner" class="hidden">
+            <span>Скрытые фрагменты изменились.</span>
+            <button id="btn-rebuild">Пересобрать превью</button>
+        </div>
+
+        <div id="result-section" class="hidden">
+            <h2>Результат</h2>
+            <video id="result-player" controls playsinline></video>
+            <div class="result-actions">
+                <button id="btn-download">Скачать</button>
+                <button id="btn-splice-mode" class="hidden">Настроить склейки</button>
+            </div>
+        </div>
+
+        <div id="transcript-section" class="hidden">
+            <h2>Транскрипт</h2>
+            <p class="hint">Нажмите — перемотка. Двойное нажатие — скрыть/вернуть.</p>
+            <div id="transcript"></div>
+        </div>
+    </div>
+
+    <!-- Bottom sheet -->
+    <div id="splice-overlay" class="hidden"></div>
+    <div id="splice-sheet" class="hidden">
+        <div class="sheet-header">
+            <span class="sheet-title" id="sheet-title"></span>
+            <button class="sheet-close" id="sheet-close">&times;</button>
+        </div>
+        <div class="sheet-body">
+            <div class="sheet-frames">
+                <div class="sheet-frame">
+                    <canvas id="frame-before" width="160" height="90"></canvas>
+                    <span>До склейки</span>
+                </div>
+                <div class="sheet-frame">
+                    <canvas id="frame-after" width="160" height="90"></canvas>
+                    <span>После</span>
+                </div>
+            </div>
+
+            <button class="sheet-btn sheet-btn-listen" id="sheet-listen">
+                &#9654; Прослушать склейку
+            </button>
+            <audio id="splice-audio" playsinline></audio>
+
+            <div class="sheet-slider-section">
+                <label class="sheet-slider-label">Сжатие паузы</label>
+                <div class="sheet-slider-hints">
+                    <span>Оставить</span>
+                    <span>Убрать</span>
+                </div>
+                <input type="range" id="sheet-slider" min="0" max="100" step="5" value="100">
+                <div class="sheet-slider-value" id="sheet-slider-value">100%</div>
+            </div>
+
+            <div class="sheet-actions">
+                <button class="sheet-btn sheet-btn-secondary" id="sheet-reset">Сбросить</button>
+                <button class="sheet-btn sheet-btn-primary" id="sheet-done">Готово</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom sheet: add cut placement -->
+    <div id="addcut-overlay" class="hidden"></div>
+    <div id="addcut-sheet" class="hidden">
+        <div class="sheet-header">
+            <span class="sheet-title" id="addcut-title"></span>
+            <button class="sheet-close" id="addcut-close">&times;</button>
+        </div>
+        <div class="sheet-body">
+            <button class="sheet-btn sheet-btn-primary" id="addcut-before">Склейка перед словом</button>
+            <button class="sheet-btn sheet-btn-primary" id="addcut-after">Склейка после слова</button>
+            <button class="sheet-btn sheet-btn-secondary" id="addcut-cancel">Отмена</button>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
